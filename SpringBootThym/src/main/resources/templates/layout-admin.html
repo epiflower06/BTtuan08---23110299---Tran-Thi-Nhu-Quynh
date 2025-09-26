@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8"/>
+    <title layout:title-pattern="$CONTENT_TITLE - Category Manager">Category Manager</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}"/>
+</head>
+<body>
+
+    <div th:replace="admin/fragments/header :: header"></div>
+
+    <div class="container mt-4">
+        <div layout:fragment="content"></div>
+    </div>
+
+    <div th:replace="admin/fragments/footer :: footer"></div>
+
+</body>
+</html>

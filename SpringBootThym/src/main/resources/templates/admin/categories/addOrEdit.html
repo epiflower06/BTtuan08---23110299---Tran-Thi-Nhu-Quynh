@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout-admin}">
+<head>
+    <style>
+        body {
+            background-color: #f6faf6;
+            font-size: 16px;
+        }
+
+        h2 {
+            color: #2e7d32;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        
+        .form-container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .form-label {
+            color: #1b5e20;
+            font-weight: 600;
+        }
+
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 1px solid #c8e6c9;
+            font-size: 15px;
+            padding: 10px 14px;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #66bb6a;
+            box-shadow: 0 0 0 0.25rem rgba(129,199,132,0.3);
+        }
+
+       
+        .btn-primary {
+            background-color: #66bb6a;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        .btn-primary:hover {
+            background-color: #4caf50;
+        }
+
+       
+        .btn-secondary {
+            background-color: #a5d6a7;
+            border: none;
+            border-radius: 10px;
+            color: #1b5e20;
+            padding: 10px 20px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        .btn-secondary:hover {
+            background-color: #81c784;
+            color: white;
+        }
+
+       
+        img.preview {
+            margin-top: 10px;
+            border-radius: 10px;
+            border: 2px solid #c8e6c9;
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2 th:text="${category.isEdit} ? 'Sửa Category' : 'Thêm Category'"></h2>
+
+    <div class="form-container">
+        <form th:action="@{/admin/categories/saveOrUpdate}" 
+              th:object="${category}" 
+              method="post" 
+              enctype="multipart/form-data">
+
+            <input type="hidden" th:field="*{categoryId}"/>
+
+            <!-- Name -->
+            <div class="mb-3">
+                <label class="form-label">Tên Category</label>
+                <input type="text" th:field="*{categoryName}" class="form-control"/>
+            </div>
+
+            <!-- Image -->
+            <div class="mb-3">
+                <label class="form-label">Ảnh đại diện</label>
+                <input type="file" name="imageFile" class="form-control"/>
+                <div th:if="${category.images != null}">
+                    <img th:src="@{'/uploads/' + ${category.images}}" class="preview"/>
+                </div>
+            </div>
+
+            <!-- Status -->
+            <div class="mb-3">
+                <label class="form-label">Trạng thái</label>
+                <select th:field="*{status}" class="form-select">
+                    <option th:value="true">Còn hàng</option>
+                    <option th:value="false">Hết hàng</option>
+                </select>
+            </div>
+
+            <!-- User -->
+            <div class="mb-3">
+                <label class="form-label">User ID</label>
+                <input type="number" th:field="*{userId}" class="form-control"/>
+            </div>
+
+            <!-- Nút -->
+            <div class="mb-3 text-center">
+                <button class="btn btn-primary me-2" type="submit">Lưu</button>
+                <a th:href="@{/admin/categories}" class="btn btn-secondary">Trở về</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>
